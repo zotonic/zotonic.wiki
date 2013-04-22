@@ -31,10 +31,9 @@ Federation:
 - Publish-Subscribe for cooperation
 
 Every server needs:
-- PolderCast for distributed PubSub
+- [PolderCast](http://www.cs.vu.nl/~spyros/papers/PolderCast.pdf) for distributed PubSub
 - Bittorrent for distributing backups and other big files
 - Every Zotonic has a DNS server for failover and location handling
 
 Misc:
 - Upload files using dropbox
-
