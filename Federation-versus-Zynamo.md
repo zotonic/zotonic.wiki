@@ -23,6 +23,7 @@ Notes:
 - Federate content
 - Publish-Subscribe for distributing content updates
 - Backup/store files on cloud systems (S3, Dropbox, GreenQloud, etc)
+- Scale by vertical partitioning over web servers
 
 Federation:
 - Shared logons/ authentication
