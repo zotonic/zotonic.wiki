@@ -53,7 +53,7 @@ Modules can add any topics, an example is a chat channel.
 
 ## Access Control and Authentication
 
-The QMTT socket is only accessible for users with valid authentication, for this we couple emqtt to the Zotonic authentication system.
+The MQTT socket is only accessible for users with valid authentication, for this we couple emqtt to the Zotonic authentication system. The sitename **must** be added to the username, as we are multiplexing sites. If the username is not prefixed, then the default site is assumed. Proposal is to use e-mail like postfixing: `username@sitename` or `username@mysite.com`
 
 For security we need to add some extra access control on topics, which should be done on publish & subscribe, as at that moment we know which user is performing the action.
 
@@ -63,3 +63,9 @@ The `site/+/public/#` and `public/#` topics are always available, for any known 
 All other topics will be plugged into the access control, so that we can check on publish and subscribe actions on those topics.
 
 The `site/+/auth/#` and `auth/#` topics are available for any authenticated user.
+
+## Transport
+
+When messages are transported over TCP/IP we encode them using UBF. The UBF javascript library of channel.me will be open-sourced for this purpose.
+
+UBF is much more compact than JSON, and enables better encoding of Erlang-like tuples and records. Which will simplify communication of more specialized data types.
