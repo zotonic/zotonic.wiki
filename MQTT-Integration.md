@@ -64,8 +64,10 @@ All other topics will be plugged into the access control, so that we can check o
 
 The `site/+/auth/#` and `auth/#` topics are available for any authenticated user.
 
-## Transport
+## Transport uses UBF
 
 When messages are transported over TCP/IP we encode them using UBF. The UBF javascript library of channel.me will be open-sourced for this purpose.
 
-UBF is much more compact than JSON, and enables better encoding of Erlang-like tuples and records. Which will simplify communication of more specialized data types.
+UBF is much more compact than JSON, and enables better encoding of Erlang tuples. Which will simplify communication of more specialized data types.
+
+On the Javascript side we might want to be able to register specialized UBF-tuple/object serializes/de-serializers.
