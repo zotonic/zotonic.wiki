@@ -55,6 +55,8 @@ Modules can add any topics, an example is a chat channel.
 
 The MQTT socket is only accessible for users with valid authentication, for this we couple emqtt to the Zotonic authentication system. The sitename **must** be added to the username, as we are multiplexing sites. If the username is not prefixed, then the default site is assumed. Proposal is to use e-mail like postfixing: `username@sitename` or `username@mysite.com`
 
+The user `@sitename` (or `@mysite.com`) can authenticate with an empty password. Guest will have access to the `public` topics.
+
 For security we need to add some extra access control on topics, which should be done on publish & subscribe, as at that moment we know which user is performing the action.
 
 We can use the usual Zotonic access control notification for this, adding a `#acl_mq_topic{}` check. *Need to look into details for the addition with the least impact*
