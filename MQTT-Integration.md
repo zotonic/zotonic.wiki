@@ -1,0 +1,65 @@
+I am working on integrating topic based messaging in Zotonic.
+
+## Objectives
+
+ * Messaging between server and client (and vice versa)
+ * Internal messaging based on topics (especially wildcards)
+ * Messaging between sites
+ * External access to the messaging system
+
+## Messaging Software
+
+After some consideration I have decided for MQTT, main reasons:
+
+ * Good for variable latency and quality connections
+ * Simple but with (still) some interesting features
+ * Industry support (used for sensor networks)
+ * Topic based routing, with simple (but good enough) wildcards
+ * There is an Erlang implementation (emqtt)
+ * Some Javascript support is available
+
+## Implementation
+
+Main points in the implementation:
+
+ * A topic exchange in the server
+ * Exchange is central for all sites, with a topic tree per site
+ * A topic exchange in the browser
+ * Browser can subscribe to topics on the server
+ * Server can subscribe to topics on the browser
+ * Server/browser transport over websocket and comet/postback
+ * Easy to subscribe modules to topics using special exported function names (like with observe_ functions)
+
+It should be possible (for an admin) to subscribe to topics in the browser that normally only stay in the browser itself. This greatly enhances insight into what is happening.
+
+## Topic tree
+
+I propose the following topic tree:
+
+    $SYS$
+    site/sitename/...
+    public/...
+    auth/...
+    site/sitename/public/...
+    site/sitename/auth/...
+    site/sitename/user/.../sessions
+    site/sitename/user/.../pages
+    site/sitename/session/...
+    site/sitename/page/...
+
+With this structure every open page can be reached, and we can send something to all open pages/sessions of a particular user (or session).
+
+Modules can add any topics, an example is a chat channel.
+
+## Access Control and Authentication
+
+The QMTT socket is only accessible for users with valid authentication, for this we couple emqtt to the Zotonic authentication system.
+
+For security we need to add some extra access control on topics, which should be done on publish & subscribe, as at that moment we know which user is performing the action.
+
+We can use the usual Zotonic access control notification for this, adding a `#acl_mq_topic{}` check. *Need to look into details for the addition with the least impact*
+
+The `site/+/public/#` and `public/#` topics are always available, for any known user.
+All other topics will be plugged into the access control, so that we can check on publish and subscribe actions on those topics.
+
+The `site/+/auth/#` and `auth/#` topics are available for any authenticated user.
