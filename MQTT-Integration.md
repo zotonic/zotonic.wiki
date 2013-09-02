@@ -52,9 +52,10 @@ I propose the following topic tree:
 And in the browser:
 
     foo/bar
-    local/...
+    /foo/bar
 
 In the browser, all topics starting with `/` are forwarded to the server.
+All other topics are published within the browser.
 Topics with the site prefix, like `site/sitename/foo/bar` are translated to `/foo/bar` when forwarded by the server to the browser.
 
 With this structure every open page can be reached, and we can send something to all open pages/sessions of a particular user (or session).
