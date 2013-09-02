@@ -51,11 +51,11 @@ I propose the following topic tree:
 
 And in the browser:
 
-    local
+    foo/bar
     local/...
 
-Any message relayed to the browser will have the prefix `site/sitename/page/...` mapped to `local`
-Any browser publish to something else than `local/` (or `local`) will be sent to the server.
+In the browser, all topics starting with `/` are forwarded to the server.
+Topics with the site prefix, like `site/sitename/foo/bar` are translated to `/foo/bar` when forwarded by the server to the browser.
 
 With this structure every open page can be reached, and we can send something to all open pages/sessions of a particular user (or session).
 
