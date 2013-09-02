@@ -37,19 +37,41 @@ It should be possible (for an admin) to subscribe to topics in the browser that 
 I propose the following topic tree:
 
     $SYS$
-    site/sitename/...
     public/...
     auth/...
+    site/sitename/...
+    site/sitename/public
     site/sitename/public/...
+    site/sitename/auth
     site/sitename/auth/...
-    site/sitename/user/.../sessions
-    site/sitename/user/.../pages
-    site/sitename/session/...
+    site/sitename/page
     site/sitename/page/...
+    site/sitename/user
+    site/sitename/user/...
+
+And in the browser:
+
+    local
+    local/...
+
+Any message relayed to the browser will have the prefix `site/sitename/page/...` mapped to `local`
+Any browser publish to something else than `local/` (or `local`) will be sent to the server.
 
 With this structure every open page can be reached, and we can send something to all open pages/sessions of a particular user (or session).
 
-Modules can add any topics, an example is a chat channel.
+
+## Module topic subscription
+
+A module can have functions whose name start with `mqtt:`:
+
+    -spec 'mqtt:some/topic/path'( binary(), #mqtt_msg{}, pid(), #context{} ) -> any().
+    'mqtt:some/topic/path'( Topic, Msg, ModulePid, Context )
+
+This will subscribe the module to any messages matching the topic path. `ModulePid` is the Pid of the module’s process. 
+
+The subscription is done with an intermediate process linked to the module’s process. The module is automatically unsubscribed on deactivations or crashes.
+
+If the topic starts with `//` then it will match the root of the systems's topic tree. If it starts with anything else then `site/sitename/` will be prefixed.
 
 ## Access Control and Authentication
 
