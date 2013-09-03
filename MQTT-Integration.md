@@ -40,12 +40,11 @@ I propose the following topic tree:
 
     $SYS$
     public/...
-    auth/...
-    site/sitename/...
+    user/...
+    test/...
+    site/sitename
+    site/sitename/test
     site/sitename/public
-    site/sitename/public/...
-    site/sitename/auth
-    site/sitename/auth/...
     site/sitename/page
     site/sitename/page/...
     site/sitename/user
@@ -91,9 +90,9 @@ All other topics will be plugged into the access control, so that we can check o
 
 The `site/+/auth/#` and `auth/#` topics are available for any authenticated user.
 
-## Transport uses UBF
+## Transport uses UBF(A)
 
-When messages are transported over TCP/IP we encode them using UBF. The UBF javascript library of channel.me will be open-sourced for this purpose.
+When messages are transported over TCP/IP we encode them using UBF(A). The UBF javascript library of channel.me is open-sourced for this purpose.
 
 UBF is much more compact than JSON, and enables better encoding of Erlang tuples. Which will simplify communication of more specialized data types.
 
