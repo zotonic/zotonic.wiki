@@ -11,9 +11,38 @@ And:
 
  * The publisher/subscriber can be the server and another page
 
-## Proposal 1: direct coupling to page processes
+## Proposal 1: communicate via special topics
 
-This is a simpler solution that proposal (2) below, though less generic.
+Subscribe to `/page/APageId/foo/bar`
+Will:
+ * On server: 
+    - subscribes to the topic `/page/APageId/foo/bar`
+ * On page:
+    - add subscriber to `foo/bar` on the page
+    - relays messages to server topic `/page/APageId/foo/bar`
+
+This is done with special code recognizing the subscription, and ensuring the relay is in place.
+
+### Cleaning up relays and page topics
+
+Page topic subscriptions MUST be handled by an intermediate process, which is linked to the page process.
+This is ensured in the `z_mqtt` subscription API by always starting a middleman process for these subscriptions.
+
+If the page process goes down, all relays on the page itself will be canceled.
+
+The page process must monitor relaying processes, if one exits then the corresponding relay in the browser's page must be canceled.
+
+Each page install a *last-will*, which will send a `'down'` message to its `/page/PageId` topic. Other processes MUST unsubscribe if this message arrives.
+
+### Stopping endless relays
+
+It is possible that a relayed message will be relayed again by a page (and so on).
+
+We stop this in the browser by setting the attribute `is_relayed` on every received message, and refusing subsequent relay of any such message.
+
+## Proposal 2: direct coupling to page processes
+
+This is a simpler solution that proposal (1) above, though less generic.
 
 ### Subscribe to `foo/bar` on a page
 
@@ -38,32 +67,3 @@ Special Javascript subscription function: `subscribe_page(page_id, topic, callba
 
 Special Javascript publish function: `publish_page(page_id, topic, message)`. This is handled by postback handler calling z_mqtt.
 
-## Proposal 2: communicate via special topics
-
-Subscribe to `/page/APageId/relay/foo/bar`
-Will:
- * On server: 
-    - subscribes to the topic `/page/APageId/relay/foo/bar`
- * On page:
-    - add subscriber to `foo/bar` on the page
-    - relays messages to server topic `/page/APageId/relay/foo/bar`
-
-This is done with special code catching the subscription, and ensuring the relay is in place.
-
-
-### Cleaning up relays and page topics
-
-Page topic subscriptions MUST be handled by an intermediate process, which is linked to the page process.
-This is ensured in the `z_mqtt` subscription API by always starting a middleman process for these subscriptions.
-
-If the page process goes down, all relays on the page itself will be canceled.
-
-The page process must monitor relaying processes, if one exits then the corresponding relay in the browser's page must be canceled.
-
-Each page install a *last-will*, which will send a `'down'` message to its `/page/PageId` topic. Other processes MUST unsubscribe if this message arrives.
-
-### Stopping endless relays
-
-It is possible that a relayed message will be relayed again by a page (and so on).
-
-We stop this in the browser by setting the attribute `is_relayed` on every received message, and refusing subsequent relay of any such message.
