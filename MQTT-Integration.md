@@ -85,10 +85,10 @@ For security we need to add some extra access control on topics, which should be
 
 We can use the usual Zotonic access control notification for this, adding a `#acl_mq_topic{}` check. *Need to look into details for the addition with the least impact*
 
-The `site/+/public/#` and `public/#` topics are always available, for any known user.
+The `site/+/public/#` and `public` topics are always available, for any known user.
 All other topics will be plugged into the access control, so that we can check on publish and subscribe actions on those topics.
 
-The `site/+/auth/#` and `auth/#` topics are available for any authenticated user.
+The `site/+/user/#` and `user` topics are available for any authenticated user.
 
 ## Transport uses UBF(A)
 
