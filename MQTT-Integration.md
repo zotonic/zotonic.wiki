@@ -18,6 +18,8 @@ After some consideration I have decided for MQTT, main reasons:
  * There is an Erlang implementation (emqtt)
  * Some Javascript support is available
 
+Book about QMTT: http://www.redbooks.ibm.com/abstracts/sg248054.html
+
 ## Implementation
 
 Main points in the implementation:
