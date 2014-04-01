@@ -8,3 +8,5 @@ List:
  * [MQTT Page Communication](https://github.com/zotonic/zotonic/wiki/MQTT-page-relay)
 
 Page describing our [GitHub procedures](https://github.com/zotonic/zotonic/wiki/GitHub-procedures) (draft/proposal).
+
+* [Documentation Requests](https://github.com/zotonic/zotonic/wiki/Documentation-Requests)
