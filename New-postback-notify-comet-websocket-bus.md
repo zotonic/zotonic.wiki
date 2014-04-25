@@ -42,7 +42,8 @@ The client and the server both maintain a queue of messages.
 Messages are tried to be delivered in the correct order, though this is not guaranteed.
 
 There is a maximum queue size and messages will be dropped if the queue size is exceeded.
-Queueing a message with a QoS of 1 or 2 to a full queue will result in a fatal error.
+Queueing a message with a QoS of 1 or 2 to a full queue will result in a fatal error. 
+Queueing a QoS 0 message to a full queue will drop the oldest QoS 0 message in the queue.
 
 On the server there are multiple queues:
 
