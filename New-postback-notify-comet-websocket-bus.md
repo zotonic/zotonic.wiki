@@ -45,6 +45,8 @@ There is a maximum queue size and messages will be dropped if the queue size is 
 Queueing a message with a QoS of 1 or 2 to a full queue will result in a fatal error. 
 Queueing a QoS 0 message to a full queue will drop the oldest QoS 0 message in the queue.
 
+In case of memory restrictions the server and/or client can start dropping queued QoS level 0 messages.
+
 On the server there are multiple queues:
 
  * User
