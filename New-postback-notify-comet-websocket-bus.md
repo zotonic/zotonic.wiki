@@ -26,15 +26,14 @@ For any message (from or to the server/client) we need the following parameters:
 
  * QoS level (0, 1 or 2) according the MQTT spec
  * Message-ID
- * Flag for Page, Session or User level message
  * Timestamp (msec since 1970-01-01)
  * Content-type of message (submit, postback, mqtt, etc etc)
- * Encoding  (wwwform-encoded, UBF-A, JSON)
+ * Flag for Page, Session or User level message
  * Opaque data
 
 The above is encoded in UBF-A as a `#zmsg_v1{}` record.
 
-On the server and the client we can register handlers for the different kinds of messages.
+On the server and the client we can register handlers for the different content-types of messages.
 
 ## Queueing
 
