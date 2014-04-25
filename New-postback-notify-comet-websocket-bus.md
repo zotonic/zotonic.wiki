@@ -24,7 +24,6 @@ And in the near future for real-time cooperative editing using diff-match-patch:
 
 For any message (from or to the server/client) we need the following parameters:
 
- * Length of message
  * QoS level (0, 1 or 2) according the MQTT spec
  * Message-ID
  * Flag for Page, Session or User level message
