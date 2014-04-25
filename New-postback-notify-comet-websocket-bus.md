@@ -53,3 +53,5 @@ On the server there are multiple queues:
 All messages will be queued at the appropriate level, messages can be dropped if a session stops, a page is closed or an user logs off.
 
 In the future we could make User messages persistent.
+
+Queueing a message with the same Message-ID as an existing queued message will replace the earlier queued message.
