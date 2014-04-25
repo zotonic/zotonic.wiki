@@ -6,6 +6,7 @@ List:
  * [Federation versus Zynamo](https://github.com/zotonic/zotonic/wiki/Federation-versus-Zynamo)
  * [MQTT Integration](https://github.com/zotonic/zotonic/wiki/MQTT-Integration)
  * [MQTT Page Communication](https://github.com/zotonic/zotonic/wiki/MQTT-page-relay)
+ * [New postback/push protocol](https://github.com/zotonic/zotonic/wiki/New-postback-notify-comet-websocket-bus)
 
 Page describing our [GitHub procedures](https://github.com/zotonic/zotonic/wiki/GitHub-procedures) (draft/proposal).
 
