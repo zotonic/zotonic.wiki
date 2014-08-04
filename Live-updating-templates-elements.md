@@ -1,4 +1,4 @@
-We have a need to keep displayed information in sync with updates on the server.
+There is a need to keep displayed information in sync with updates on the server.
 
 Examples are:
 
@@ -6,7 +6,7 @@ Examples are:
  * A list with recent news
  * The text and other properties of a changing article
 
-The idea is to implement a simple version of this at first, leaving room for later more advanced versions using libraries like react.js
+The idea is to start with a simple implementation, leaving room for more advanced versions using libraries like react.js or diff-match-patch based data synchronization.
 
 ## New DTL Tags
 
@@ -34,13 +34,14 @@ The newly generated template will be inserted below this `live` tag. To insert a
 
 ## Generated HTML
 
-The `{% vary %}` tag generates `div` tags. The tag can be changed by using the `element` argument:
+The `{% live %}` tag generates `div` elements. The element can be changed by using the `element` argument:
 
 ``
 {% live element="span" … %}
 ``
 
-If you don't want a tag then attach then pass `""` as the name of the element and generate a tag yourself with it's id set to value of `z_live_id`:
+If you don't want an element then pass `""` as the name of the element and generate an element yourself.
+The id of the element should be set to the value of the `z_live_id` variable:
 
 ``
 <li id="{{ z_live_id }}" class="my list">
