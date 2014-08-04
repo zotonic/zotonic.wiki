@@ -1,0 +1,48 @@
+We have a need to keep displayed information in sync with updates on the server.
+
+Examples are:
+
+ * A list displaying collection items
+ * A list with recent news
+ * The text and other properties of a changing article
+
+The idea is to implement a simple version of this at first, leaving room for later more advanced versions using libraries like react.js
+
+## New DTL Tags
+
+Idea is to add some new tags. They should generate HTML elements and subscribe to change events that are sent via the MQTT pubsub infrastructure. Received messages should trigger (re-)rendering of the templates and replace the affected parts in the DOM tree.
+
+### Tag to generate a live template
+
+``
+{% live vary=id vary="my/topic" template="detail.tpl" id=id %}
+``
+
+The template `detail.tpl` will have access to all variables passed via the arguments. The template is re-rendered if a message is published to one of the `vary` topics. The re-render will include all variables and also the special variable `z_message`, this variable contains the message that triggered the re-rendering.
+
+### Insert new content
+
+New content can be inserted by completely rendering a template with all content or by defining a placeholder for the newly generated content. The latter should react on a specific topic for insertions to collections, categories or other types of data.
+
+To insert new content at the top of a list:
+
+``
+{% live is_top vary=id vary="some/topic/chat/new" template="…" %}
+``
+
+The newly generated template will be inserted below this `live` tag. To insert above, replace `is_top` with `is_bottom`.
+
+## Generated HTML
+
+The `{% vary %}` tag generates `div` tags. The tag can be changed by using the `element` argument:
+
+``
+{% live element="span" … %}
+``
+
+If you don't want a tag then attach then pass `""` as the name of the element and generate a tag yourself with it's id set to value of `z_live_id`:
+
+``
+<li id="{{ z_live_id }}" class="my list">
+</li>
+``
