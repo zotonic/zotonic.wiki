@@ -27,10 +27,10 @@ New content can be inserted by completely rendering a template with all content 
 To insert new content at the top of a list:
 
 ``
-{% live is_top vary=id vary="some/topic/chat/new" template="…" %}
+{% live is_live_top vary=id vary="some/topic/chat/new" template="…" %}
 ``
 
-The newly generated template will be inserted below this `live` tag. To insert above, replace `is_top` with `is_bottom`.
+The newly generated template will be inserted below the `live` tag. To insert above the placeholder: replace `is_live_top` with `is_live_bottom`.
 
 ## Generated HTML
 
