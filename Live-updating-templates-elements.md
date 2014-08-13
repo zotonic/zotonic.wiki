@@ -15,7 +15,7 @@ Idea is to add some new tags. They should generate HTML elements and subscribe t
 ### Tag to generate a live template
 
 ``
-{% live vary=id vary="my/topic" template="detail.tpl" id=id %}
+{% live topic=id topic="my/topic" template="detail.tpl" id=id %}
 ``
 
 The template `detail.tpl` will have access to all variables passed via the arguments. The template is re-rendered if a message is published to one of the `vary` topics. The re-render will include all variables and also the special variable `z_message`, this variable contains the message that triggered the re-rendering.
@@ -27,10 +27,10 @@ New content can be inserted by completely rendering a template with all content 
 To insert new content at the top of a list:
 
 ``
-{% live is_live_top vary=id vary="some/topic/chat/new" template="…" %}
+{% live where="top" topic=id vary="some/topic/chat/new" template="…" %}
 ``
 
-The newly generated template will be inserted below the `live` tag. To insert above the placeholder: replace `is_live_top` with `is_live_bottom`.
+The newly generated template will be inserted below the `live` tag.
 
 ## Generated HTML
 
