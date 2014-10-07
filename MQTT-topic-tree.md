@@ -13,6 +13,8 @@ The topic matching system knows about the usual top-level topics, in this way it
 
 This means that topics like `rsc/1234` will be mapped to `site/mysite/rsc/1234`
 
+**DISCUSSION** Should we introduce topics like `localsite` and `localpage`? That would prevent any *magic* happening in the routing.
+
 ### RSC changes, edit, delete
 
 ```
@@ -41,4 +43,3 @@ psession/local
 ```
 
 Publishes to a page-session topic will push to that browser-page, the `local` page-session id can be used in Javascript in the browser to address the current page-session.
-
