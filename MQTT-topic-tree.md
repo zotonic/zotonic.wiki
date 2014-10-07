@@ -23,6 +23,12 @@ There are a few more other special of these topic aliases. These are recognizabl
 
 This means that topics like `~site/rsc/1234` will be mapped to `site/mysite/rsc/1234` when the current site is `mysite`.
 
+**QUESTION** - We probably want to extend this idea further. When modules have their own topic tree, that should go under: `site/:sitename/:mod_modulename/...` which could be addressed like `~mod_modulename/...`
+
+For example:
+
+`~mod_backup/backup_ready` maps to `site/mysite/mod_backup/backup_ready` when `mysite` is the current site in the context.
+
 ### RSC changes, edit, delete
 
 ```
