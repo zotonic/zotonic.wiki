@@ -6,12 +6,13 @@ All topics are placed under a site:
 site/:sitename/...
 ```
 
-A local site is referenced in a unix-like manner: 
+The current site in the context is referenced in a unix-like manner: 
 
 ```
 ~site/...
 ```
-There are a few more other special of these topic aliases. These are recognizable because they with a `~`:
+
+There are a few more other special of these topic aliases. These are recognizable because they start with a `~`:
 
 ```
 ~site/
@@ -20,8 +21,7 @@ There are a few more other special of these topic aliases. These are recognizabl
 ~pagesession/
 ```
 
-This means that topics like `~site/rsc/1234` will be mapped to `site/mysite/rsc/1234`.
-
+This means that topics like `~site/rsc/1234` will be mapped to `site/mysite/rsc/1234` when the current site is `mysite`.
 
 ### RSC changes, edit, delete
 
