@@ -4,42 +4,51 @@ All topics are placed under a site:
 
 ```
 site/:sitename/...
-site/local/...
 ```
 
-The `local` site always refers to the site of the current context.
+A local site is referenced in a unix-like manner: 
 
-The topic matching system knows about the usual top-level topics, in this way it knows how to map the following topics to the local site topic.
+```
+~site/...
+```
+There are a few more other special of these topic aliases. These are recognizable because they with a `~`:
 
-This means that topics like `rsc/1234` will be mapped to `site/mysite/rsc/1234`
+```
+~site/
+~user/
+~session/
+~pagesession/
+```
 
-**DISCUSSION** Should we introduce topics like `local site`, `localsession` and `localpsession`? That would prevent any *magic* happening in the routing.
+This means that topics like `~site/rsc/1234` will be mapped to `site/mysite/rsc/1234`.
+
 
 ### RSC changes, edit, delete
 
 ```
-rsc/:id
+~site/rsc/:id
 ```
 
 ### Edge inserts, deletes, order changes
 
 ```
-rsc/:id/o/:predicate
-rsc/:id/s/:predicate
+~site/rsc/:id/o/:predicate
+~site/rsc/:id/s/:predicate
 ```
 
 Example:
 
 ```
-rsc/1234/o/haspart
+~site/rsc/1234/o/haspart
 ```
 
 
 ### Browser page communication
 
 ```
-psession/:pageid
-psession/local
+site/:sitename/pagesession/:pageid
 ```
 
-Publishes to a page-session topic will push to that browser-page, the `local` page-session id can be used in Javascript in the browser to address the current page-session.
+Publishes to a page-session topic will push to that browser-page.
+
+The current page session id (the "local" one), can be published to by using the `~pagesession/` alias.
