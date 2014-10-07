@@ -36,9 +36,9 @@ rsc/1234/o/haspart
 ### Browser page communication
 
 ```
-page/:pageid
-page/local
+psession/:pageid
+psession/local
 ```
 
-Publishes to a page topic will push to that page, the `local` page can be used in Javascript on the page to address the current page (process).
+Publishes to a page-session topic will push to that browser-page, the `local` page-session id can be used in Javascript in the browser to address the current page-session.
 
