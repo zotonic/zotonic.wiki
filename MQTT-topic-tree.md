@@ -13,7 +13,7 @@ The topic matching system knows about the usual top-level topics, in this way it
 
 This means that topics like `rsc/1234` will be mapped to `site/mysite/rsc/1234`
 
-**DISCUSSION** Should we introduce topics like `localsite` and `localpage`? That would prevent any *magic* happening in the routing.
+**DISCUSSION** Should we introduce topics like `local site`, `localsession` and `localpsession`? That would prevent any *magic* happening in the routing. Then we can remove the `site/local/...` topic mappings.
 
 ### RSC changes, edit, delete
 
