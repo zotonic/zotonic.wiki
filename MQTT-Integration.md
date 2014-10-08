@@ -45,35 +45,33 @@ I propose the following topic tree:
     site/sitename
     site/sitename/test
     site/sitename/public
-    site/sitename/page
-    site/sitename/page/...
+    site/sitename/pagesession
+    site/sitename/pagesession/...
     site/sitename/user
     site/sitename/user/...
 
 And in the browser:
 
     foo/bar
-    /foo/bar
+    ~pagesession/foo/bar
 
-In the browser, all topics starting with `/` are forwarded to the server.
+In the browser, all topics not starting with `~pagesession` are forwarded to the server.
 All other topics are published within the browser.
-Topics with the site prefix, like `site/sitename/foo/bar` are translated to `/foo/bar` when forwarded by the server to the browser.
+Topics with the site prefix, like `site/sitename/foo/bar` are translated to `~site/foo/bar` when forwarded by the server to the browser.
 
-With this structure every open page can be reached, and we can send something to all open pages/sessions of a particular user (or session).
+With this structure every open browser-page can be reached, and we can send something to all open pages/sessions of a particular user (or session).
 
 
 ## Module topic subscription
 
 A module can have functions whose name start with `mqtt:`:
 
-    -spec 'mqtt:some/topic/path'( binary(), #mqtt_msg{}, pid(), #context{} ) -> any().
-    'mqtt:some/topic/path'( Topic, Msg, ModulePid, Context )
+    -spec 'mqtt:~site/some/topic/path'( binary(), #mqtt_msg{}, pid(), #context{} ) -> any().
+    'mqtt:~site/some/topic/path'( Topic, Msg, ModulePid, Context )
 
 This will subscribe the module to any messages matching the topic path. `ModulePid` is the Pid of the module’s process. 
 
 The subscription is done with an intermediate process linked to the module’s process. The module is automatically unsubscribed on deactivations or crashes.
-
-If the topic starts with `//` then it will match the root of the systems's topic tree. If it starts with anything else then `site/sitename/` will be prefixed.
 
 ## Access Control and Authentication
 
