@@ -32,7 +32,7 @@ If the page process goes down, all relays on the page itself will be canceled.
 
 The page process must monitor relaying processes, if one exits then the corresponding relay in the browser's page must be canceled.
 
-Each page install a *last-will*, which will send a `'down'` message to its `~site/pagsession/PageId` topic. Other processes MUST unsubscribe if this message arrives.
+Each page install a *last-will*, which will send a `'down'` message to its `~site/pagesession/PageId` topic. Other processes MUST unsubscribe if this message arrives.
 
 ### Stopping endless relays
 
