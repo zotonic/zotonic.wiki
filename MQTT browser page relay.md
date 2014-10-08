@@ -1,4 +1,4 @@
-How to relay messages to, from, and between pages.
+How to relay messages to, from, and between browser pages.
 
 ## Problem
 
