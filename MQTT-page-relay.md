@@ -13,13 +13,13 @@ And:
 
 ## Proposal 1: communicate via special topics
 
-Subscribe to `/page/APageId/foo/bar`
+Subscribe to `~site/pagesession/APageId/foo/bar`
 Will:
  * On server: 
-    - subscribes to the topic `/page/APageId/foo/bar`
+    - subscribes to the topic `~site/pagesession/APageId/foo/bar`
  * On page:
-    - add subscriber to `foo/bar` on the page
-    - relays messages to server topic `/page/APageId/foo/bar`
+    - add subscriber to `~pagesession/foo/bar` on the page
+    - relays messages to server topic `~site/pagesession/APageId/foo/bar`
 
 This is done with special code recognizing the subscription, and ensuring the relay is in place.
 
@@ -32,7 +32,7 @@ If the page process goes down, all relays on the page itself will be canceled.
 
 The page process must monitor relaying processes, if one exits then the corresponding relay in the browser's page must be canceled.
 
-Each page install a *last-will*, which will send a `'down'` message to its `/page/PageId` topic. Other processes MUST unsubscribe if this message arrives.
+Each page install a *last-will*, which will send a `'down'` message to its `~site/pagsession/PageId` topic. Other processes MUST unsubscribe if this message arrives.
 
 ### Stopping endless relays
 
@@ -44,9 +44,9 @@ We stop this in the browser by setting the attribute `is_relayed` on every recei
 
 This is a simpler solution that proposal (1) above, though less generic.
 
-### Subscribe to `foo/bar` on a page
+### Subscribe to `~site/foo/bar` on a page
 
-Call the function `z_mqtt:subscribe_page(OptPageId, "foo/bar", {M,F}|Pid(), Context)`, this will:
+Call the function `z_mqtt:subscribe_page(OptPageId, "~site/foo/bar", {M,F}|Pid(), Context)`, this will:
 
  * The page process will start monitoring the (optional) subscribing process.
  * If subscriber goes down, the page is notified, and the topic might be removed (if no other subscribers for the same topic)
@@ -54,7 +54,7 @@ Call the function `z_mqtt:subscribe_page(OptPageId, "foo/bar", {M,F}|Pid(), Cont
 
 ### Publish to a page
 
-Call the function `z_mqtt:publish_page(OptPageId, "foo/bar", Msg, Context)`, this will:
+Call the function `z_mqtt:publish_page(OptPageId, "~site/foo/bar", Msg, Context)`, this will:
 
  * Lookup the page pid()
  * Relay the message to the page process (similar to subscriptions by the page)
