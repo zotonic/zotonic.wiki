@@ -1,8 +1,9 @@
 Complete Request Handling
 
-It is desirable to have per-site pluggable handling of complete request for:
+It is desirable to have per-site pluggable handling of complete requests for:
 
-1. Logging.
+1. Logging. 
+2. Tracing responses to a specific ip or user.
 2. Stats Collection.
 3. Rate Limiters.
 
