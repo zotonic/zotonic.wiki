@@ -15,14 +15,14 @@ redirect back in history
 
 
 #Using z_render to render template
-z_render module is used to render a template a template and in the process of doing so one can do various things. Here we will see a few fuctions : 
+`z_render` module is used to render a template a template and in the process of doing so one can do various things. Here we will see a few fuctions : 
 
     z_render:appear_replace("element_id", "<h1 align='center'> Return Value !</h1>", Context)
 
-appear_replace func will replace and element with id="element_id" with the html snippets. Similarly we have other functions like: appear(), appear_after(), apperar_before, insert(), insert_before() ... etc. The complete list of functions can be found here http://zotonic.com/edoc/core/z_render.html
+appear_replace func will replace and element with id="element_id" with the html snippets. Similarly we have other functions like: `appear()`, `appear_after()`, `apperar_before()`, `insert()`, `insert_before()` ... etc. The complete list of functions can be found here http://zotonic.com/edoc/core/z_render.html
 
 #Using z_context
-z_context modules gives api functions to interact with the context. We dicuss a few useful functions here.
+`z_context` modules gives api functions to interact with the context. We dicuss a few useful functions here.
 ##Form fields
 Once a form is submitted it is handled by a controller where we can extract the submitted form fields from the Context in the following way:
 
