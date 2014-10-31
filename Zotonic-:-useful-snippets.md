@@ -38,5 +38,5 @@ Dispatch rules are used to access pages. Following is the format of writing a di
 Lets look at the obove step by step:
 - rule_name : this is name of the dispatch rule which can used to refer to the rule in place like `{% url rule_name %}`
 - rule_address : this is the url that will used to access the page.
-- controller_* : this is the controller that will handle the page. One can write custom controller to handle the page or use the inbuilt controllers like `controller_page` `controller_template` `controller_signup` etc. Note : If any form submition is made on a page with undefined delegate then the default controller used to handle the form submition will be the controller that handled the page.
+- controller_* : this is the controller that will handle the page. One can write custom controller to handle the page or use the inbuilt controllers like `controller_page` `controller_template` `controller_signup` etc. **Note** : If any form submition is made on a page with undefined delegate then the controller used to handle the form submition will be the controller that handled the page.
 - [{some_option, value}] : list of options that will be for the dispach rule. One can specify the template to be used eg `{template, "mypage.tpl}`.
