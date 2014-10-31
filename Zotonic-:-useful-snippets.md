@@ -10,7 +10,9 @@ redirect back in history
 
     {% button text="Back" action={redirect back} %}
 
-##Redirection in templates
+##Redirection in controller
+In order to redirect through a controller one can return the following:
+
      z_render:wire({redirect, [{location, "/location"}]}, Context)
 
 
