@@ -47,3 +47,14 @@ The id of the element should be set to the value of the `z_live_id` variable:
 <li id="{{ z_live_id }}" class="my list">
 </li>
 ``
+
+## Pro's
+
+* Separates display-logic from dom-manipulation.
+* Cacheable (The server can cache rendered templates for use by others).
+* Separation of business-logic and display-logic.
+* No need for complex distributed synchronisation of business logic state between client and server. The state is on the server. (React.js doesn't have a solution for this)
+* Separation of frontender and backender roles. (For react.js everything is done in javascript)
+* Render html close to where the data sits.
+* Easily works for internationalisation and localization.
+* Same technique works for desktop, tablet and phone devices. 
