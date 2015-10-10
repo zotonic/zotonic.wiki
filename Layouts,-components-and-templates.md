@@ -41,3 +41,19 @@ Components are normal templates. They contain:
  * JavaScript template tag with JavaScript that needs to be executed on load
 
 The browser will load all required new JavaScript and CSS files before inserting the HTML and executing the content load.
+
+### Components and State
+
+The main reason why components are so useful to have is that they can handle state on the 
+browser. The component's UI can change it's view based on this state. 
+
+This is especially the case for single page applications. The client side implementation for single page application for instance, contains routing code, which is traditionally found on the server side.
+
+In order to define stateful components, new template constructs especially designed to define states and state-transitions may be needed. These template constructs can be used to generate
+javascript code handling the state transitions of the component. The views of the component can 
+be changed based on its current state. Ideally the same constructs can be used to generate server-side
+state machines to handle the interaction between server side servies or even components on different
+pages. 
+
+
+
