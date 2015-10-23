@@ -32,7 +32,7 @@ Issue: https://github.com/zotonic/zotonic/issues/1067
 The template server does a modified check when it renders a page. This check is done by the template 
 server of the site.
 
-Issue:
+Issue: https://github.com/zotonic/zotonic/issues/1068
 
 ## Retrieving Translation Settings
 
