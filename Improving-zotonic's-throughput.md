@@ -1,0 +1,58 @@
+# Bottlenecks
+
+On busy loaded zotonic servers you can sometimes see bottlenecks 
+
+This can happen on busy servers which are also doing other work. In order to improve this 
+situation and speed up zotonic the bottlenecks should be removed. However, just removing one 
+bottleneck doesn't always improve things. It can even cause zotonic to run slower because it 
+runs into new bottlenecks and other limitations. 
+
+In this document I want to list the bottlenecks I've found so far.
+
+## Locating Bottenecks.
+
+Common test tools like ```ab``` and ```siege``` are too slow to trigger zotonic bottlenecks.
+In order to trigger them you need a faster tools like https://github.com/giltene/wrk2 or Tsung.
+
+## The Sites Dispatcher
+
+All incoming requests flow through one process. The sites dispatcher routes the request to the right controller based on the rules found in the dispatch tables. It is just one process for the entire server.
+
+Issue: 
+
+## Webmachine Access Log
+
+All requests are logged by access logger provided by webmachine. It is quite simple, but limited in
+throughput. On my MBP I can log around 4k requests per second, while zotonic can handle more.
+
+Issue: 
+
+## Template Server
+
+The template server does a modified check when it renders a page. This check is done by the template 
+server of the site.
+
+Issue:
+
+## Retrieving Translation Settings
+
+The dispatcher has to retrieve the language settings of the server. The settings are currently sent
+to the depcache server of the site and is a bottleneck when the sites dispatcher bottleneck is removed.
+
+Issue:
+
+## Usage of Mochiweb/Webmachine with no-binaries
+
+Our current http server is mochiweb combined with webmachine. We want to change this, but strangely enough it is currently not a limiting factor.
+
+We however want to replace the current setup. We have not yet made a choice how we are going to do that. Webmachine and mochiweb are very much intertwined with zotonic. We currently use our own, tweaked, version of mochiweb and have made considerable changes to webmachine as well.
+
+Some of our current thoughts:
+ 
+Solution | Pro's | Cons
+---------|-------|-----
+Cowboy   | Used a lot. We don't have to maintain it, http2 ready | We want to tweak things, like small-caps headers, qs as proplists and more. We need to add something webmachine like.
+Binary mochiweb + webmachine | Not very hard to change. It is battle tested. Nothing much changes | Need to add http2, and do maintenance ourselves
+Elli  | Clear structure which makes debugging and tracing easy. Less code, less things that can go wrong | Not used a lot, we need to add http2, and something webmachine like.
+
+ 
