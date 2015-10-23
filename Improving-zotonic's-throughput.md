@@ -39,7 +39,7 @@ Issue: https://github.com/zotonic/zotonic/issues/1068
 The dispatcher has to retrieve the language settings of the server. The settings are currently sent
 to the depcache server of the site and is a bottleneck when the sites dispatcher bottleneck is removed.
 
-Issue:
+Issue: https://github.com/zotonic/zotonic/issues/1069
 
 ## Usage of Mochiweb/Webmachine with no-binaries
 
