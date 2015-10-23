@@ -25,7 +25,7 @@ Issue: https://github.com/zotonic/zotonic/issues/1065
 All requests are logged by access logger provided by webmachine. It is quite simple, but limited in
 throughput. On my MBP I can log around 4k requests per second, while zotonic can handle more.
 
-Issue: 
+Issue: https://github.com/zotonic/zotonic/issues/1067
 
 ## Template Server
 
