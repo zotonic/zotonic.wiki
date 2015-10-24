@@ -34,7 +34,7 @@ server of the site.
 
 _We made some good progress here and in our tests the modification-time checks are not a bottle neck anymore._
 
-Issue: https://github.com/zotonic/zotonic/issues/1068
+Issue: https://github.com/zotonic/zotonic/issues/1068 (Closed)
 
 
 ## Retrieving Translation Settings
