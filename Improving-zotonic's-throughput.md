@@ -32,7 +32,10 @@ Issue: https://github.com/zotonic/zotonic/issues/1067
 The template server does a modified check when it renders a page. This check is done by the template 
 server of the site.
 
+_We made some good progress here and in our tests the modification-time checks are not a bottle neck anymore._
+
 Issue: https://github.com/zotonic/zotonic/issues/1068
+
 
 ## Retrieving Translation Settings
 
