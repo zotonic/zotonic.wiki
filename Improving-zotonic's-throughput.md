@@ -18,12 +18,12 @@ In order to trigger them you need a faster tools like https://github.com/giltene
 
 All incoming requests flow through one process. The sites dispatcher routes the request to the right controller based on the rules found in the dispatch tables. It is just one process for the entire server.
 
-**Update:** The dispatcher process is now replaced with compiled dispatch rules
+*The dispatcher process is now replaced with compiled dispatch rules*
 
 Issue: https://github.com/zotonic/zotonic/issues/1065
 
-Next bottle necks seen are gen_server calls when initializing the `#context` for the site.
-These calls go to the depcache and the z_trans_server. They could be replaced by using named ets tables.
+*Next bottle necks seen are gen_server calls when initializing the `#context` for the site.
+These calls go to the depcache and the z_trans_server. They could be replaced by using named ets tables.*
 
 ## Webmachine Access Log
 
