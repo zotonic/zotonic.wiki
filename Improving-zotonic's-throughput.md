@@ -18,7 +18,7 @@ In order to trigger them you need a faster tools like https://github.com/giltene
 
 All incoming requests flow through one process. The sites dispatcher routes the request to the right controller based on the rules found in the dispatch tables. It is just one process for the entire server.
 
-Update: **The dispatcher process is now replaced with compiled dispatch rules**
+**Update:** The dispatcher process is now replaced with compiled dispatch rules
 
 Issue: https://github.com/zotonic/zotonic/issues/1065
 
