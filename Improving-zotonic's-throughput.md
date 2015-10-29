@@ -14,44 +14,12 @@ In this document I want to list the bottlenecks I've found so far.
 Common test tools like ```ab``` and ```siege``` are too slow to trigger zotonic bottlenecks.
 In order to trigger them you need a faster tools like https://github.com/giltene/wrk2 or Tsung.
 
-## The Sites Dispatcher
-
-All incoming requests flow through one process. The sites dispatcher routes the request to the right controller based on the rules found in the dispatch tables. It is just one process for the entire server.
-
-*The dispatcher process is now replaced with compiled dispatch rules*
-
-Issue: https://github.com/zotonic/zotonic/issues/1065 (closed)
-
-*Next bottle necks seen are gen_server calls when initializing the `#context` for the site.
-These calls go to the depcache and the z_trans_server. They could be replaced by using named ets tables.*
-
-*The #context (and depcache) related gen_server calls have been removed.*
-
 ## Webmachine Access Log
 
 All requests are logged by access logger provided by webmachine. It is quite simple, but limited in
 throughput. On my MBP I can log around 4k requests per second, while zotonic can handle more.
 
 Issue: https://github.com/zotonic/zotonic/issues/1067
-
-## Template Server
-
-The template server does a modified check when it renders a page. This check is done by the template 
-server of the site.
-
-_We made some good progress here and in our tests the modification-time checks are not a bottle neck anymore._
-
-Issue: https://github.com/zotonic/zotonic/issues/1068 (Closed)
-
-
-## Retrieving Translation Settings
-
-The dispatcher has to retrieve the language settings of the server. The settings are currently sent
-to the depcache server of the site and is a bottleneck when the sites dispatcher bottleneck is removed.
-
-_Fixed by memoizing retrieving the default language and timezone settings. Increased performance by a factor of 1.5_ 
-
-Issue: https://github.com/zotonic/zotonic/issues/1069 (Closed)
 
 ## Usage of Mochiweb/Webmachine with no-binaries
 
@@ -66,5 +34,43 @@ Solution | Pro's | Cons
 Cowboy   | Used a lot. We don't have to maintain it, http2 ready | We want to tweak things, like small-caps headers, qs as proplists and more. We need to add something webmachine like.
 Binary mochiweb + webmachine | Not very hard to change. It is battle tested. Nothing much changes | Need to add http2, and do maintenance ourselves
 Elli  | Clear structure which makes debugging and tracing easy. Less code, less things that can go wrong | Not used a lot, we need to add http2, and something webmachine like.
+
+
+***
+
+## Closed bottlenecks
+
+The following issues have been addresses on the master branch of Zotonic.
+
+### The Sites Dispatcher
+
+All incoming requests flow through one process. The sites dispatcher routes the request to the right controller based on the rules found in the dispatch tables. It is just one process for the entire server.
+
+*The dispatcher process is now replaced with compiled dispatch rules*
+
+Issue: https://github.com/zotonic/zotonic/issues/1065 (closed)
+
+*Next bottle necks seen are gen_server calls when initializing the `#context` for the site.
+These calls go to the depcache and the z_trans_server. They could be replaced by using named ets tables.*
+
+*The #context (and depcache) related gen_server calls have been removed.*
+### Template Server
+
+The template server does a modified check when it renders a page. This check is done by the template 
+server of the site.
+
+_We made some good progress here and in our tests the modification-time checks are not a bottle neck anymore._
+
+Issue: https://github.com/zotonic/zotonic/issues/1068 (Closed)
+
+
+### Retrieving Translation Settings
+
+The dispatcher has to retrieve the language settings of the server. The settings are currently sent
+to the depcache server of the site and is a bottleneck when the sites dispatcher bottleneck is removed.
+
+_Fixed by memoizing retrieving the default language and timezone settings. Increased performance by a factor of 1.5_ 
+
+Issue: https://github.com/zotonic/zotonic/issues/1069 (Closed)
 
  
