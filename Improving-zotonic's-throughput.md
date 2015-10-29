@@ -20,10 +20,12 @@ All incoming requests flow through one process. The sites dispatcher routes the 
 
 *The dispatcher process is now replaced with compiled dispatch rules*
 
-Issue: https://github.com/zotonic/zotonic/issues/1065
+Issue: https://github.com/zotonic/zotonic/issues/1065 (closed)
 
 *Next bottle necks seen are gen_server calls when initializing the `#context` for the site.
 These calls go to the depcache and the z_trans_server. They could be replaced by using named ets tables.*
+
+*The #context (and depcache) related gen_server calls have been removed.*
 
 ## Webmachine Access Log
 
