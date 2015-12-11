@@ -22,6 +22,8 @@ Our current http server is mochiweb combined with webmachine. We want to change 
 
 We however want to replace the current setup. We have not yet made a choice how we are going to do that. Webmachine and mochiweb are very much intertwined with zotonic. We currently use our own, tweaked, version of mochiweb and have made considerable changes to webmachine as well.
 
+We also want to be able to embed new http additions like CSP, and CORS into the request pipeline.
+
 Some of our current thoughts:
  
 Solution | Pro's | Cons
