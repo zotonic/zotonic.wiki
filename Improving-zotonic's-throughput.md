@@ -24,6 +24,9 @@ We however want to replace the current setup. We have not yet made a choice how 
 
 We also want to be able to embed new http additions like CSP, and CORS into the request pipeline.
 
+  * CORS - http://www.w3.org/TR/cors/
+  * CSP - https://developer.mozilla.org/en-US/docs/Web/Security/CSP
+
 Some of our current thoughts:
  
 Solution | Pro's | Cons
