@@ -14,12 +14,7 @@ In this document I want to list the bottlenecks I've found so far.
 Common test tools like ```ab``` and ```siege``` are too slow to trigger zotonic bottlenecks.
 In order to trigger them you need a faster tools like https://github.com/giltene/wrk2 or Tsung.
 
-## Webmachine Access Log
 
-All requests are logged by access logger provided by webmachine. It is quite simple, but limited in
-throughput. On my MBP I can log around 4k requests per second, while zotonic can handle more.
-
-Issue: https://github.com/zotonic/zotonic/issues/1067
 
 ## Usage of Mochiweb/Webmachine with no-binaries
 
@@ -41,6 +36,15 @@ Elli  | Clear structure which makes debugging and tracing easy. Less code, less 
 ## Closed bottlenecks
 
 The following issues have been addresses on the master branch of Zotonic.
+
+## Webmachine Access Log
+
+All requests are logged by access logger provided by webmachine. It is quite simple, but limited in
+throughput. On my MBP I can log around 4k requests per second, while zotonic can handle more.
+
+Issue: https://github.com/zotonic/zotonic/issues/1067
+
+All requests now log their requests to an ets buffer which is periodically flushed to the systems syslog facility.
 
 ### The Sites Dispatcher
 
