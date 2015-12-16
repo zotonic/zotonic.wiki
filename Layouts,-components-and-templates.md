@@ -12,9 +12,7 @@ The base template contains all basic parts of the page. Think of the HTML head, 
 
 The layout contains the various blocks, columns etc. All the placeholder blocks are without content, or contain fixed content which can’t be replaced.
 
-The components define the different components loaded into the layout’s placeholder blocks.
-
-The combination of the above defines a page.
+The components define the different items loaded into the layout’s placeholder blocks. A component is a discrete, reuseable, possibly interactive, element with possibly server side support. Components have their own logic.
 
 ## Initial page load
 
@@ -54,6 +52,8 @@ javascript code handling the state transitions of the component. The views of th
 be changed based on its current state. Ideally the same constructs can be used to generate server-side
 state machines to handle the interaction between server side servies or even components on different
 pages. 
+
+
 
 
 
