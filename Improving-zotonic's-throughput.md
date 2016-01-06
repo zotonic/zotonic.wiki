@@ -31,9 +31,9 @@ Some of our current thoughts:
  
 Solution | Pro's | Cons
 ---------|-------|-----
-Cowboy   | Used a lot. We don't have to maintain it, http2 ready | We want to tweak things, like small-caps headers, qs as proplists and more. We need to add something webmachine like.
-Binary mochiweb + webmachine | Not very hard to change. It is battle tested. Nothing much changes | Need to add http2, and do maintenance ourselves
-Elli  | Clear structure which makes debugging and tracing easy. Less code, less things that can go wrong | Not used a lot, we need to add http2, and something webmachine like.
+Cowboy   | Used a lot. We don't have to maintain it, http2 ready. Has file upload (default 8mb limit) | We want to tweak things, we dont't like the small-caps headers, qs as maps?. We also need to add webmachine like layer. Doesn't have logging.
+Binary mochiweb + webmachine | Not very hard to change. It is battle tested. Nothing much changes. We can move our current file upload code | Need to add http2, and do maintenance ourselves. Logging is broken can sometimes miss things.
+Elli  | Clear structure which makes debugging and tracing easy. Less code, less things that can go wrong. Logging can be added easily | Not used a lot, we need to add http2, and something webmachine like. We must implement large file uploads.
 
 
 ***
