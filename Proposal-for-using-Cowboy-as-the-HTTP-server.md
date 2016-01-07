@@ -1,5 +1,7 @@
 Cowboy is the most popular and well maintained web server of the moment. It is an obvious candidate for the replacement of MochiWeb in Zotonic.
 
+This part of [issue #533](https://github.com/zotonic/zotonic/issues/533)
+
 Below are some notes how Cowboy could be integrated in Zotonic.
 
 ## Middleware: routing
