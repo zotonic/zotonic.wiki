@@ -44,3 +44,7 @@ Cowboy always returns lowercase reply headers (content-type instead of Content-T
 ## SSL Handling / SNI
 
 I am not aware of planned SNI (Server Name Indication) support in Cowboy. If not supported/planned then we might want to add SNI support and offer it as a merge request.
+
+## Logging
+
+How does that work?
