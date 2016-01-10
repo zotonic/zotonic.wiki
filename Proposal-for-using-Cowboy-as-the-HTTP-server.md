@@ -27,6 +27,8 @@ To keep risk low and stay flexible I propose to adapt Webzmachine.
 ## Websocket
 
 Need to check how we can hook into the websocket code (and upgrade behavior) of Cowboy.
+The middleware handler can control this, and it is possible to return cowboy_websocket in the init call of
+the handler. After this that module is used as sub protocol handler.
 
 Note: our current websocket implementation is lifted from cowboy.
 
