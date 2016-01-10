@@ -6,7 +6,7 @@ Below are some notes how Cowboy could be integrated in Zotonic.
 
 ## Middleware: routing
 
-The router of Cowboy is not ideal for Zotonic’s use-case. The Zotonic dispatcher is now good, stable, and well integrated. We can replace the `cowboy_router` middleware with the Zotonic dispatcher, this is a small adaptation of the Zotonic dispatcher.
+The router of Cowboy is not ideal for Zotonic’s use-case. The Zotonic dispatcher is now good, stable, and well integrated. We can replace the `cowboy_router` middleware with the Zotonic dispatcher, this is a small adaptation of the Zotonic dispatcher. 
 
 ## Middleware: handler
 
@@ -63,7 +63,8 @@ A: http://ninenines.eu/docs/en/cowboy/HEAD/guide/middlewares/
 
 Low-level connections are handled by ranch.
 
-Ranch has an acceptor bottleneck. All request processes are supervised and are added to a single supervisor via a gen_server:call. See: https://github.com/ninenines/ranch/blob/master/src/ranch_server.erl#L65
+Ranch has an acceptor bottleneck. All request processes are supervised and are added to a single supervisor via a gen_server:call. See: https://github.com/ninenines/ranch/blob/master/src/ranch_server.erl#L65 
+Note that acceptors are prespawned, but new requests still wait until a replacement acceptor is started.
 
 Emfile handling should be done differently. Now its slows accepting new requests, but this doensn't give good backpressure nor fix the problem. Simply crashing and dropping all open sockets works better. See: https://github.com/ninenines/ranch/blob/828ca8939b9f71af4416eff06a453f30ce95ceb3/src/ranch_acceptor.erl#L38
 
