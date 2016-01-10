@@ -36,7 +36,7 @@ Note: our current websocket implementation is lifted from cowboy.
 
 Don’t use the maps-parsing, as we want to be able to have multiple arguments with the same name. Store all parsed arguments in the current list structure, but with binary key/value arguments. We probably need to add our own query string parsing, which is easy to do. 
 
-Note: Current stable cowboy 1.1 still has proplists as query string parse result, cowboy2 has maps as qs. It is indeed possible to use you own qs parsing. This needs a small PR for cowboy for qs in body 1.1.
+Note: Current stable cowboy 1.1 still has proplists as query string parse result, cowboy2 has maps as qs. It is indeed possible to use you own qs parsing. This needs a small PR for cowboy 1.1 for qs in body.
 
 For backward compatibility I propose to add the following behavior to `z_context:get_q/2` (and friends):
 
