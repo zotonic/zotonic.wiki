@@ -47,6 +47,8 @@ Cowboy always returns lowercase reply headers (content-type instead of Content-T
 
 I am not aware of planned SNI (Server Name Indication) support in Cowboy. If not supported/planned then we might want to add SNI support and offer it as a merge request.
 
+SNI is planned for ranch2 and cowboy2. https://twitter.com/lhoguin/status/677818736385073152
+
 ## Logging
 
 How does that work?
