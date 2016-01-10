@@ -28,6 +28,8 @@ To keep risk low and stay flexible I propose to adapt Webzmachine.
 
 Need to check how we can hook into the websocket code (and upgrade behavior) of Cowboy.
 
+Note: our current websocket implementation is lifted from cowboy.
+
 ## Query arguments
 
 Don’t use the maps-parsing, as we want to be able to have multiple arguments with the same name. Store all parsed arguments in the current list structure, but with binary key/value arguments. We probably need to add our own query string parsing, which is easy to do.
