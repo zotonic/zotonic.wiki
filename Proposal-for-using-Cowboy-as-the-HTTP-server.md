@@ -18,6 +18,7 @@ We also re-use our own multipart parsing, this needs adaptations on fetching the
 
 We also need to change the way we send the response, this can be done using a *body function* in Cowboy.
 
+
 ### Alternative: REST handling by Cowboy
 
 This will need more work as controllers will need to be adapted. Good thing is that we need to maintain less code. Problem might be that we need other behavior then currently supported in Cowboy REST.
@@ -57,3 +58,15 @@ SNI is planned for ranch2 and cowboy2. https://twitter.com/lhoguin/status/677818
 
 Q: How does that work?
 A: http://ninenines.eu/docs/en/cowboy/HEAD/guide/middlewares/
+
+## Low-level Connection Handling
+
+Low-level connections are handled by ranch.
+
+Ranch has an acceptor bottleneck. All request processes are supervised and are added to a single supervisor via a gen_server:call. See: https://github.com/ninenines/ranch/blob/master/src/ranch_server.erl#L65
+
+Emfile handling should be done differently. Now its slows accepting new requests, but this doensn't give good backpressure nor fix the problem. Simply crashing and dropping all open sockets works better. See: https://github.com/ninenines/ranch/blob/828ca8939b9f71af4416eff06a453f30ce95ceb3/src/ranch_acceptor.erl#L38
+
+SSL acceptor already avoids slow ssl accept problem. This is an issue in elli. We also fixed this in our mochiweb
+
+
