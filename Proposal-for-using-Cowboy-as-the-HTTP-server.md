@@ -51,4 +51,5 @@ SNI is planned for ranch2 and cowboy2. https://twitter.com/lhoguin/status/677818
 
 ## Logging
 
-How does that work?
+Q: How does that work?
+A: http://ninenines.eu/docs/en/cowboy/HEAD/guide/middlewares/
