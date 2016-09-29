@@ -4,7 +4,7 @@ Zotonic uses ImageMagick tools to manipulate images and "z_media_preview" module
 #File Upload
 Following is a simple form that can be used to upload a file. Note that our delegate is "controller_upload".
 
-        {% wire id="file_upload" type=" postback={fileupload} delegate="controller_upload" %}
+        {% wire id="file_upload" type=" postback=`fileupload` delegate="controller_upload" %}
 
         <form id="file_upload" name="image_upload" method="POST" action="postback">
             <input type="file" id="upload_file" name="upload_file" id="upload_file"/>
@@ -14,7 +14,7 @@ Following is a simple form that can be used to upload a file. Note that our dele
 So, now we write our controller_upload to handle the file upload. Following is the only function that we will need to add in our controller.
 
 
-    event(#submit{message={fileupload}}, Context) ->
+    event(#submit{message=fileupload}, Context) ->
         io:format("DEBUG : Uploading File ~n"),
         Upload_File = z_context:get_q("upload_file", Context),
         case Upload_File of
