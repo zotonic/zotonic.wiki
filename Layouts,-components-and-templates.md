@@ -34,7 +34,7 @@ They are tied to zero or more DOM elements for their views.
 
 Components are modeled after the SAM pattern and have:
 
- * Identified by an unique key
+ * Identified by the combination of the component type and id
  * A model
  * Actions tied to DOM events and/or MQTT topics
  * Zero or more views in the DOM
@@ -198,7 +198,6 @@ javascript code handling the state transitions of the component. The views of th
 be changed based on its current state. Ideally the same constructs can be used to generate server-side
 state machines to handle the interaction between server side servies or even components on different
 pages. 
-
 
 
 
