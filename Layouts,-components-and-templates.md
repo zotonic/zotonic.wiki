@@ -34,12 +34,11 @@ They are tied to zero or more DOM elements for their views.
 
 Components are modeled after the SAM pattern and have:
 
- * Identified by the combination of the component type and id
  * A model
  * Actions tied to MQTT topics (indirect to DOM events)
  * Zero or more views in the DOM
  * Initial views can be server generated inside the designated DOM elements
- * Views in the DOM are identified using the component key and a sub-key.
+ * Views in the DOM are linked to a component using the component name and a component id
 
 Note that components can exist without any view, and can have a varying number of views.
 The component decides when it should terminate or hibernate.
@@ -198,7 +197,6 @@ javascript code handling the state transitions of the component. The views of th
 be changed based on its current state. Ideally the same constructs can be used to generate server-side
 state machines to handle the interaction between server side servies or even components on different
 pages. 
-
 
 
 
