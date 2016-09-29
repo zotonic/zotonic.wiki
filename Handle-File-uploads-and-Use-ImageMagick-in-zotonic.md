@@ -1,4 +1,4 @@
-#Intoduction
+#Introduction
 Zotonic uses ImageMagick tools to manipulate images and "z_media_preview" module provides an api to do so. In this post we will look at how handle file uploads and convert images to different sizes.
 
 #File Upload
