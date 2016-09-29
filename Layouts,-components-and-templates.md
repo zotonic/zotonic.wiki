@@ -43,11 +43,11 @@ Components are modeled after the SAM pattern and have:
 Note that components can exist without any view, and can have a varying number of views.
 The component decides when it should terminate or hibernate.
 
-On initial page load the server send a normal HTML page to the client.
-The client renders this page, components are attached by javascript running
-on DOM-ready. The initial nodes have a class of *do_component*, with an additional
+On initial page load the user-agent loads a complete HTML page.
+The user-agent renders this page in the normal way.
+The components are attached by javascript running on DOM-ready.
+The initial nodes have a class of *do_component*, with an additional
 *data-component* attribute for the name of the component.
-
 
     <div class="do_component" data-component="foobar" data-component-id="xyz">
         ... initial html ...
