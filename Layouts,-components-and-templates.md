@@ -1,3 +1,149 @@
+Components and Incremental Dom for Zotonic
+==========================================
+
+We have the need for incremental updates and active components on Zotonic generated web pages.
+
+This compares to a variant of single page applications.
+
+
+Requirements
+------------
+
+1. Leverage server side templates
+2. Server- *and* client-side state
+3. Continuation of component state between page "loads"
+4. String decoupling between state and view
+
+
+Libraries & methods
+-------------------
+
+We think that we can accomplish this using:
+
+ * SAM.js for components and client state
+ * Incremental DOM
+ * Modification of the template compiler for client side templates
+ * Client side HTML tokenizer to map from HTML text to Incremental DOM actions.
+
+
+Components live time
+--------------------
+
+Components live as Javascript objects.
+They are tied to zero or more DOM elements for their views.
+
+Components are modeled after the SAM pattern and have:
+
+ * Identified by an unique key
+ * A model
+ * Actions tied to DOM events and/or MQTT topics
+ * Zero or more views in the DOM
+ * Initial views can be server generated inside the designated DOM elements
+ * Views in the DOM are identified using the component key and a sub-key.
+
+Note that components can exist without any view, and can have a varying number of views.
+The component decides when it should terminate or hibernate.
+
+On initial page load the server send a normal HTML page to the client.
+The client renders this page, components are attached by javascript running
+on DOM-ready. The initial nodes have a class of *do_component*, with an additional
+*data-component* attribute for the name of the component.
+
+
+    <div class="do_component" data-component="foobar" data-component-id="xyz">
+        ... initial html ...
+    </div>
+
+The *data-component-id* is used to have multiple incarnations of the same component
+code with views in different DOM elements.
+
+On page update, the generated *update* function sees that this is a component, and checks
+the component registry of the component is already running.
+
+
+If the component is running then this node is registered with the component.
+If the component is not running then it will be scheduled for initialization after the DOM
+has been synchronized by Incremental DOM.
+
+See also:
+
+https://github.com/google/incremental-dom/issues/289#issuecomment-238313847
+
+
+
+Client and server-side templates
+--------------------------------
+
+All templates can be rendered on the server. Some templates can also be rendered on the client.
+
+Client side templates are compiled by the server to an intermediate form:
+
+ * Compiled to a datastructure that can be easily interpreted (matched Yecc output)
+ * Translatable strings are replaced with the correct language versions
+ * Server side models are evaluated.
+ * Client side models (`cm.somemodel.foo.bar`) are left as-is
+ * The client template (and server side update template) generates a html text
+ * The HTML text is parsed for tags and then used for the Incremental DOM update routine
+
+When evaluating there is a variable `render_env` which is set to one of `page`, `update` or `client`.
+In this way the template can make choices about the generated HTML text.
+
+Any client-side expression referring to the *render_env* is evaluated during compile time, this makes
+it possible to have client or server side alternatives in a single template.
+
+Not all filters are available on the client.
+
+The client can also decide to render a template on the server, optionally passing client state to the server.
+The result of this render is published to a topic the client passes with the render request.
+
+**Nota bene:** For this we need to add ACL checks to templates, otherwise non admin users could render templates that show secure (configuration) information.
+
+
+
+Components and DOM events
+-------------------------
+
+The components are called via publish actions on topics.
+The publications are triggered by straight forward javascript handlers like onclick:
+
+    <button onclick="zpub('my-component/topic')">...</button>
+
+This makes the html straightforward and the coupling between views and component very loose.
+
+The SAM component subscribes for its actions to topics, or just to the wildcard topic for
+the component ("my-component/#")
+
+The message posted is:
+
+    { type: "dom-event", event: event }
+
+Where *event* is the original event triggering the publication.
+The component action routines can map these events to the actions.
+
+
+Navigation
+----------
+
+If the user navigates to another page within the site, we:
+
+ * Intercept the new location
+ * Send the new location to the server for dispatching
+ * The server returns information about the protocol, controller and base template
+
+If the base template, controller and protocol didn't change, then we incrementally load the new page.
+The page is rendered with the *render_env* set to *update*. This can skip the html head section and
+changes the behaviour of lib tags to call incremental load routines. The returned HTML output is
+passed to the incremental DOM routines to update the DOM and components.
+
+If the base template, controller or protocol did change, then we reload the window using the new location.
+
+
+
+
+***
+
+# Previous page (for historical reference and discussion)
+
 Layouts, components and templates
 
 Web Apps need to be able to dynamically change the page without changing the reloading the page.
