@@ -83,7 +83,7 @@ Client side templates are compiled by the server to an intermediate form:
  * The client template (and server side update template) generates a html text
  * The HTML text is parsed for tags and then used for the Incremental DOM update routine
 
-**Discussion:** how to map the *cm* model to the component model. Maybe the template is generated in the context of a component?
+**Discussion:** how to map the *cm* model to the component model. Maybe the template is executed in the context of a component?
 
 When evaluating there is a variable `render_env` which is set to one of `page`, `update` or `client`.
 In this way the template can make choices about the generated HTML text.
