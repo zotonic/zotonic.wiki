@@ -56,11 +56,10 @@ The initial nodes have a class of *do_component*, with an additional
 The *data-component-id* is used to have multiple incarnations of the same component
 code with views in different DOM elements.
 
-On page update, the generated *update* function sees that this is a component, and checks
-the component registry of the component is already running.
+On page update, the generated Incremental DOM *update* function sees that this is a component
+(using the do_component class), and checks the component registry if the component is already running.
 
-
-If the component is running then this node is registered with the component.
+If the component is running then this DOM node is registered with the component.
 If the component is not running then it will be scheduled for initialization after the DOM
 has been synchronized by Incremental DOM.
 
