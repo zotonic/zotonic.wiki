@@ -20,7 +20,7 @@ Libraries & methods
 
 We think that we can accomplish this using:
 
- * SAM.js for components and client state
+ * SAM.js for components and client state (http://sam.js.org)
  * Incremental DOM
  * Modification of the template compiler for client side templates
  * Client side HTML tokenizer to map from HTML text to Incremental DOM actions.
@@ -201,4 +201,3 @@ javascript code handling the state transitions of the component. The views of th
 be changed based on its current state. Ideally the same constructs can be used to generate server-side
 state machines to handle the interaction between server side servies or even components on different
 pages. 
-
