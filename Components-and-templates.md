@@ -49,12 +49,13 @@ The components are attached by javascript running on DOM-ready.
 The initial nodes have a class of *do_component*, with an additional
 *data-component* attribute for the name of the component.
 
-    <div class="do_component" data-component="foobar" data-component-id="xyz">
+    <div class="do_component" data-component="my-component" data-component-id="xyz">
         ... initial html ...
     </div>
 
 The *data-component-id* is used to have multiple incarnations of the same component
-code with views in different DOM elements.
+code with views in different DOM elements. If no *data-component-id* is given then it defaults
+to `default`.
 
 On page update, the generated Incremental DOM *update* function sees that this is a component
 (using the do_component class), and checks the component registry if the component is already running.
@@ -106,12 +107,14 @@ Components and DOM events
 The components are called via publish actions on topics.
 The publications are triggered by straight forward javascript handlers like onclick:
 
-    <button onclick="zpub('my-component/topic')">...</button>
+    <button onclick="zpub('~component/topic')">...</button>
 
 This makes the html straightforward and the coupling between views and component very loose.
 
+The `~component` topic is translated to `~pagesession/my-component/default/topic` where *my-component* is the name of the closest component, and *default* is the id of that closest component. 
+
 The SAM component subscribes for its actions to topics, or just to the wildcard topic for
-the component ("my-component/#")
+the component ("~pagesession/my-component/default/#")
 
 The message posted is:
 
@@ -198,5 +201,4 @@ javascript code handling the state transitions of the component. The views of th
 be changed based on its current state. Ideally the same constructs can be used to generate server-side
 state machines to handle the interaction between server side servies or even components on different
 pages. 
-
 
