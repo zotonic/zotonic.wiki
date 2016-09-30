@@ -26,10 +26,10 @@ We think that we can accomplish this using:
  * Client side HTML tokenizer to map from HTML text to Incremental DOM actions.
 
 
-Components live time
---------------------
+Components lifetime
+-------------------
 
-Components live as Javascript objects.
+Components are Javascript objects.
 They are tied to zero or more DOM elements for their views.
 
 Components are modeled after the SAM pattern and have:
