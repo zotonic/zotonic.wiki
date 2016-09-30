@@ -34,7 +34,7 @@ They are tied to zero or more DOM elements for their views.
 
 Components are modeled after the SAM pattern and have:
 
- * A model
+ * A client side model
  * Actions tied to MQTT topics (indirect to DOM events)
  * Zero or more views in the DOM
  * Initial views can be server generated inside the designated DOM elements
