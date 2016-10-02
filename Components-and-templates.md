@@ -20,7 +20,7 @@ Libraries & methods
 
 We think that we can accomplish this using:
 
- * SAM.js for components and client state (http://sam.js.org)
+ * SAM.js for components and client state (http://sam.js.org), see also: http://meiosis.js.org (uses sam pattern)
  * Incremental DOM (https://github.com/google/incremental-dom)
  * Modification of the template compiler for client side templates
  * Client side HTML tokenizer to map from HTML text to Incremental DOM actions.
