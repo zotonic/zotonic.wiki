@@ -25,6 +25,9 @@ We think that we can accomplish this using:
  * Modification of the template compiler for client side templates
  * Client side HTML tokenizer to map from HTML text to Incremental DOM actions. See: https://github.com/tildeio/simple-html-tokenizer or https://github.com/substack/html-tokenize. 
 
+**Notes**
+
+Currently I'm testing incremental-dom in production. So far the library works nice and reliable. It is also relatively small. I've looked at already available tokenizers. I'm not sure about the ones mentioned above and others I've found. Maybe it is better to write our own tokenizer by following the implementation tokenizer in the mochiweb. It has proven to be reliable.
 
 Components lifetime
 -------------------
