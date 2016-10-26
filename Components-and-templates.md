@@ -127,6 +127,15 @@ Where *event* is the original event triggering the publication.
 The component action routines can map these events to the actions.
 
 
+Intra component communciation
+-----------------------------
+
+Components can communicate with each other via "~pagesession" topics. In order to get interoperable
+components we need to define a topic tree for UI level events. For example: when you have component A 
+and component B displayed on the screen, each with a separate popup menu users expect the popup of 
+component A to disappear when the user clicks on component B's menu.
+
+
 Navigation
 ----------
 
