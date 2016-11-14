@@ -73,6 +73,7 @@ https://github.com/google/incremental-dom/issues/289#issuecomment-238313847
 
 
 
+
 Client and server-side templates
 --------------------------------
 
@@ -102,7 +103,30 @@ The result of this render is published to a topic the client passes with the ren
 
 **Nota bene:** For this we need to add ACL checks to templates, otherwise non admin users could render templates that show secure (configuration) information.
 
+**Discussion/Idea** Instead of programming the component's state and transitions in javascript the component could be defined in a XML document which can be compiled into js, or directly interpreted.
 
+```xml
+<samxml xmlns="" version="1.0">
+    <datamodel> 
+        <!-- the data model -->
+    </datamodel>
+    <state>
+        <!-- Defines the state predicates -->
+    </state>
+    <actions>
+        <!-- Defines the actions of the component -->
+    </actions>
+    <receive>
+        <!-- Handles datamodel change proposals -->
+    </receive>
+    <next-action>
+        <!-- Invokes automatic actions based on the state -->
+    </next-action>
+    <view>
+        <!-- View definition based on the state of the component -->
+    </view>
+</samxml>
+```
 
 Components and DOM events
 -------------------------
