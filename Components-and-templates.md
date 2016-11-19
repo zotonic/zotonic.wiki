@@ -20,7 +20,8 @@ Libraries & methods
 
 We think that we can accomplish this using:
 
- * SAM.js for components and client state (http://sam.js.org), see also: http://meiosis.js.org (uses sam pattern)
+ * SAM.js for components and client state (http://sam.js.org), see also: http://meiosis.js.org (uses SAM pattern)
+  * See also https://www.infoq.com/articles/no-more-mvc-frameworks for a background on SAM and ideas of coupling a client side SAM and server side SAM (fig. 9 and 10)
  * Incremental DOM (https://github.com/google/incremental-dom)
  * Modification of the template compiler for client side templates
  * Client side HTML tokenizer to map from HTML text to Incremental DOM actions. See: https://github.com/tildeio/simple-html-tokenizer or https://github.com/substack/html-tokenize. 
