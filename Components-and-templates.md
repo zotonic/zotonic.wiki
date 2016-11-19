@@ -12,7 +12,7 @@ Requirements
 1. Leverage server side templates
 2. Server- *and* client-side state, which are separate models
 3. Continuation of component state between page "loads"
-4. String decoupling between state and view
+4. Strong decoupling between state and view
 
 
 Libraries & methods
