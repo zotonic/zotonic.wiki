@@ -15,8 +15,16 @@ Common test tools like ```ab``` and ```siege``` are too slow to trigger zotonic 
 In order to trigger them you need a faster tools like https://github.com/giltene/wrk2 or Tsung.
 
 
+***
+
+# Closed bottlenecks
+
+The following issues have been addresses on the master branch of Zotonic.
+
 
 ## Usage of Mochiweb/Webmachine with no-binaries
+
+*We are now using Cowboy2 in combination with cow machine https://github.com/zotonic/cowmachine *
 
 Our current http server is mochiweb combined with webmachine. We want to change this, but strangely enough it is currently not a limiting factor.
 
@@ -34,13 +42,6 @@ Solution | Pro's | Cons
 Cowboy   | Used a lot. We don't have to maintain it, http2 ready (cowboy 2.0). Has file upload (default 8mb limit) | We want to tweak things, we dont't like the small-caps headers, qs as maps?. We also need to add webmachine like layer. Doesn't have logging. See also: [Proposal for using Cowboy](https://github.com/zotonic/zotonic/wiki/Proposal-for-using-Cowboy-as-the-HTTP-server)
 Binary mochiweb + webmachine | Not very hard to change. It is battle tested. Nothing much changes. We can move our current file upload code | Need to add http2, and do maintenance ourselves. Logging is broken can sometimes miss things.
 Elli  | Clear structure which makes debugging and tracing easy. Less code, less things that can go wrong. Logging can be added easily | Not used a lot, we need to add http2, and something webmachine like. We must implement large file uploads.
-
-
-***
-
-## Closed bottlenecks
-
-The following issues have been addresses on the master branch of Zotonic.
 
 ## Webmachine Access Log
 
