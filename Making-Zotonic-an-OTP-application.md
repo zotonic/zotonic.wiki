@@ -16,11 +16,11 @@ We can make Zotonic *Core* OTP compatible whilst maintaining compatible with non
 ### Steps to make Zotonic *Core* OTP compatible
 
 1. Move different parts of the *src* tree to their own applications in a `apps` directory.
-2. Move all modules to their own application in *apps*
-3. Move `zotonic_status` and `testsandbox` from priv to their own application in *apps*
-4. Modify the build system and module scanners.
+2. Move all modules to their own application in `apps`
+3. Move `zotonic_status` and `testsandbox` from `priv` to their own application in `apps`
+4. Update the build system and module scanners.
 
-General structure of a module in *apps*:
+General structure of a module in `apps`:
 
 ```
 /apps/mod_example/
@@ -37,4 +37,11 @@ General structure of a module in *apps*:
 
 A `rebar.config` file is optional.
 
-A site should have a similar layout, though we need to remove the *site-specific* modules, as such nesting is not allowed. I propose to remove this site-specific module feature.
+A site should have a similar layout, though we need:
+
+ * decide where to put the site's configuration (which is hand-edited) ???
+ * remove the *site-specific* modules feature, as such nesting is not allowed in OTP apps (or can we have *apps* folders in apps which are in the apps folder?)
+ * find a way to distinguish a site from a module or other OTP application (presence of the site configuration file?)
+ * the site’s files (and other dynamic data) should go either to a `data` directory in the site or to some other (configured) directory outside the site app and zotonic src tree/release.
+
+
