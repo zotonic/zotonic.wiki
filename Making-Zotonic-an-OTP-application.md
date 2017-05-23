@@ -38,11 +38,24 @@ General structure of a module in `apps`:
       doc/...
 ```
 
-A site should have a similar layout, though we need:
+### Sites
+
+A site should have a similar layout as a module, though we need:
 
  * decide where to put the site's configuration (which is hand-edited) ???
  * remove the *site-specific* modules from the standard sites, as nesting apps inside apps is not allowed with rebar3 (though deps with apps inside them seem to be allowed, so other sites can have them)
  * find a way to distinguish a site from a module or other OTP application (presence of the site configuration file or differences in the rebar.config file?)
  * the site’s files (and other dynamic data) should go either to a `data` directory in the site or to some other (configured) directory outside the site app and zotonic src tree/release.
 
-An option is to make rebar3 templates for sites and modules.
+## Skel & rebar3 templates
+
+I propose to add rebar3 templates for the current *skeletons* and for generating new zotonic-modules.
+
+
+## Directory for sites & modules
+
+Sites and modules could be placed in the `_checkouts` directory, if they are OTP compatible.
+
+For OTP-compatible sites and modules we can remove the distinction between sites and modules, as they are both OTP applications (or libraries).
+
+For current sites and modules we can keep the `user/modules` and `user/sites` directories.
