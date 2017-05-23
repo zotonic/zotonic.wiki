@@ -24,18 +24,21 @@ General structure of a module in `apps`:
 
 ```
 /apps/mod_example/
+      rebar.config
       src/mod_example.erl
-      src/filter_example.erl
-      src/service_example_foobar.erl
-      src/scomp_example.erl
+      src/filters/filter_example.erl
+      src/services/service_example_foobar.erl
+      src/scomps/scomp_example.erl
+      src/controllers/controller_example.erl
       src/...
       priv/templates/...
       priv/translations/...
       priv/lib/...
+      priv/dispatch/...
       doc/...
 ```
 
-A `rebar.config` file is optional.
+
 
 A site should have a similar layout, though we need:
 
@@ -43,5 +46,4 @@ A site should have a similar layout, though we need:
  * remove the *site-specific* modules feature, as such nesting is not allowed in OTP apps (or can we have *apps* folders in apps which are in the apps folder?)
  * find a way to distinguish a site from a module or other OTP application (presence of the site configuration file?)
  * the site’s files (and other dynamic data) should go either to a `data` directory in the site or to some other (configured) directory outside the site app and zotonic src tree/release.
-
 
