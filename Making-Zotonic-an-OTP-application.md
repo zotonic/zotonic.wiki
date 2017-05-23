@@ -50,6 +50,16 @@ A site should have a similar layout as a module, though we need:
 
 The site’s files (and other dynamic data like SSL certificates) should go either to a `data` directory in the site or to some other (configured) directory outside the site app and zotonic src tree/release.
 
+### Zotonic extensions
+
+An extension can become a normal OTP application, which will be started together with Zotonic.
+Zotonic can ensure that any extension is started.
+
+Similarly modules and sites can have now a supervisors.
+These will be started by OTP or Zotonic. They are independent of the site-supervisor or module-supervisors controlled by Zotonic.
+
+We should add special system wide state to check and/or await the startup of a site or module.
+
 ## Skel & rebar3 templates
 
 I propose to add rebar3 templates for the current *skeletons* and for generating new zotonic-modules.
