@@ -19,7 +19,7 @@ In order to trigger them you need a faster tools like https://github.com/giltene
 
 # Closed bottlenecks
 
-The following issues have been addresses on the master branch of Zotonic.
+The following issues have been addressed on the master branch of Zotonic.
 
 
 ## Usage of Mochiweb/Webmachine with no-binaries
