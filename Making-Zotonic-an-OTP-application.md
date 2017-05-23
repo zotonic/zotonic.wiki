@@ -45,7 +45,10 @@ A site should have a similar layout as a module, though we need:
  * decide where to put the site's configuration (which is hand-edited) ???
  * remove the *site-specific* modules from the standard sites, as nesting apps inside apps is not allowed with rebar3 (though deps with apps inside them seem to be allowed, so other sites can have them)
  * find a way to distinguish a site from a module or other OTP application (presence of the site configuration file or differences in the rebar.config file?)
- * the site’s files (and other dynamic data) should go either to a `data` directory in the site or to some other (configured) directory outside the site app and zotonic src tree/release.
+
+### Uploaded files and other dynamic data
+
+The site’s files (and other dynamic data like SSL certificates) should go either to a `data` directory in the site or to some other (configured) directory outside the site app and zotonic src tree/release.
 
 ## Skel & rebar3 templates
 
