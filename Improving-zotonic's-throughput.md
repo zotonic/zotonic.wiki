@@ -24,7 +24,8 @@ The following issues have been addressed on the master branch of Zotonic.
 
 ## Usage of Mochiweb/Webmachine with no-binaries
 
-*We are now using Cowboy2 in combination with cow machine https://github.com/zotonic/cowmachine *
+*We are now using Cowboy2 in combination with cow machine*
+https://github.com/zotonic/cowmachine
 
 Our current http server is mochiweb combined with webmachine. We want to change this, but strangely enough it is currently not a limiting factor.
 
