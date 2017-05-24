@@ -15,6 +15,8 @@ We can make Zotonic *Core* OTP compatible whilst maintaining compatible with non
 
 ### Steps to make Zotonic *Core* OTP compatible
 
+**Update: after discussion with @t_sloughter https://twitter.com/t_sloughter/status/867044339217596418 it turns out that `apps` directories are not allowed in dependencies. So the solution below won’t work for making Zotonic a *normal* OTP application**
+
 1. Move different parts of the *src* tree to their own applications in a `apps` directory.
 2. Move all modules to their own application in `apps`
 3. Move `zotonic_status` and `testsandbox` from `priv` to their own application in `apps`
