@@ -15,9 +15,9 @@ We can make Zotonic *Core* OTP compatible whilst maintaining compatibility with 
 
 ### Steps to make Zotonic *Core* OTP compatible
 
-**Update: after discussion with @t_sloughter https://twitter.com/t_sloughter/status/867044339217596418 it turns out that `apps` directories are not allowed in dependencies. So the solution below won’t work for making Zotonic a *normal* OTP application**
+**Update #1:** after discussion with @t_sloughter https://twitter.com/t_sloughter/status/867044339217596418 it turns out that `apps` directories are not allowed in dependencies. So the solution below won’t work for making Zotonic a *normal* OTP application
 
-Also: https://github.com/erlang/rebar3/issues/1478
+**Update #2:** https://github.com/erlang/rebar3/issues/1478 shows that there are real problems inside rebar3 regarding mixing dependencies and `apps` directories
 
 1. Move different parts of the *src* tree to their own applications in a `apps` directory.
 2. Move all modules to their own application in `apps`
