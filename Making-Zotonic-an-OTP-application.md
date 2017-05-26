@@ -42,6 +42,27 @@ General structure of a module in `apps`:
       doc/...
 ```
 
+_Idea (maas)_ maybe it is even better to combine some of the modules into a logical app.
+
+```
+/apps/admin/
+    rebar.config
+    mod_admin
+    mod_admin_category
+    ...
+/apps/core
+    rebar.config
+    mod_base
+    mod_base_site
+    mod_bootstrap
+    mod_ssl
+    mod_translation
+    mod_search
+    mod_rest
+    ...
+```
+
+
 ### Sites
 
 A site should have a similar layout as a module, though we need:
