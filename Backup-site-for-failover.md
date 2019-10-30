@@ -28,7 +28,7 @@ Module in `zotonic_status`:
    3. Config sync - syncs the `config` and `config.d/*` files from production to backup
    4. Git tag sync - update the local git checkout with the remote (run make afterwards)
  * Show time of last sync in interface
- * Special option to completely replace the local copy with the remote copy (for setup or re-sync after an outage)
+ * Command to completely replace the local (`backup`) copy with the remote (_live_) copy (for setup or re-sync after an outage)
 
 ## Postgres WAL support
 
