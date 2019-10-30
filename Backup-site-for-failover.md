@@ -8,11 +8,13 @@ The solution must work out of the box and be _good enough_ to enable a standby w
 
 ## Proposal
 
-Site on machine:
+Sites:
 
- * Site on a different machine / data center
- * Site is in the DTAP status `backup`
- * Site is not running
+ * Production site and backup site on different machines / data centers
+ * Backup site is in the DTAP status `backup`
+ * Backup site is not running
+ * Production site reachable via DNS
+ * Shared secret between the two sites
 
 Module in `zotonic_status`:
 
