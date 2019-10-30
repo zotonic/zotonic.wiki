@@ -21,12 +21,14 @@ Module in `zotonic_status`:
  * Separate module `zotonic_site_backup` in the `zotonic_status` site
  * Show site as being in `backup` (aka standby) status
  * A `backup` site can be switched to another status iff the DNS resolves to the current machine
+ * The _live_ site can only be started if the DNS resolves to the current machine (and will be stopped if the DNS stops resolving).
  * The module periodically polls the `production` site for:
    1. SQL dump (for pg_restore)
    2. Files directory sync (send complete dir to remote, receive diffs as stream)
    3. Config sync - syncs the `config` and `config.d/*` files from production to backup
    4. Git tag sync - update the local git checkout with the remote (run make afterwards)
  * Show time of last sync in interface
+ * Special option to completely replace the local copy with the remote copy (for setup or re-sync after an outage)
 
 ## Postgres WAL support
 
