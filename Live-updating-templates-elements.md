@@ -6,12 +6,18 @@ Idea:
  * Push stream of updates to client(s)
  * Client patches the DOM with the new HTML
 
-Topics:
+Topics to subscribe to:
 
  * `model/liveview/event/<label>/<acl-ref>/frame`
  * `model/liveview/event/<label>/<acl-ref>/delta`
+ * `model/liveview/event/<label>/state`
 
-The `...` is relevant for access control. We might put there something like user-group or a resource id.
+The `<acl>` is relevant for access control. We might put there something like user-group or a resource id.
+
+We will have multiple processes:
+
+ * Process for rendering, one per acl-ref, subscribed to the `state` topic
+ * Process for the model activity and state changes, this publishes to the `state` topic
 
 The `frame` is published every N secs and is received upon subscribing to the topic:
 
