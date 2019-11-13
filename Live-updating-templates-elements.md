@@ -8,8 +8,8 @@ Idea:
 
 Topics:
 
- * `model/liveview/event/.../label/frame`
- * `model/liveview/event/.../label/delta`
+ * `model/liveview/event/<label>/<acl-ref>/frame`
+ * `model/liveview/event/<label>/<acl-ref>/delta`
 
 The `...` is relevant for access control. We might put there something like user-group or a resource id.
 
