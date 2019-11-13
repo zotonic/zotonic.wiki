@@ -6,19 +6,19 @@ Idea:
  * Push stream of updates to client(s)
  * Client patches the DOM with the new HTML
 
-Topics to subscribe to:
+### Step 1:
 
- * `model/liveview/event/<label>/<acl-ref>/frame`
- * `model/liveview/event/<label>/<acl-ref>/delta`
- * `model/liveview/event/<label>/state`
+Request topics from liveview model: `model/liveview/get/topics/<label>`
 
-The `<acl>` is relevant for access control. We might put there something like user-group or a resource id.
+    {
+        "status": "ok",
+        "topics": {
+            "keyframe": "model/liveview/event/<renderer-ref>/frame",
+            "diff": "model/liveview/event/<renderer-ref>/diff"
+        }
+    }
 
-We will have multiple processes:
-
- * Process for rendering, one per acl-ref, subscribed to the `state` topic
- * Process for the model activity and state changes, this publishes to the `state` topic
- * All processes grouped under a single supervisor. One supervisor per `label`.
+### Step 2: subscribe to the topics
 
 The `frame` is published every N secs and is received upon subscribing to the topic:
 
@@ -33,6 +33,16 @@ The `delta` is always a diff with the last frame.
         "frame_id": "1573635673.456",
         "diff": [ ... ]
     }
+
+
+## Processes
+
+We will have multiple processes:
+
+ * Process for access control, deciding which starts the renderers and decides which renderer to user per user
+ * Process for the model activity and state changes, this publishes to a `state` topic
+ * Process for rendering, one per acl-ref and/or language, subscribed to a `state` topic
+ * All processes grouped under a single supervisor. One supervisor per `label`.
 
 We have a server side process rendering the html and responding to the relevant topics or other inputs to rerender the html.
 
