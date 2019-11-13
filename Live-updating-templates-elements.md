@@ -36,6 +36,20 @@ The `delta` is always a diff with the last frame.
 
 We have a server side process rendering the html and responding to the relevant topics or other inputs to rerender the html.
 
+The diff is a list of instructions.
+
+   "c" for copy
+   "s" for skip
+   "i" for insert
+
+Example:
+
+```json
+["c", 100, "s", 51, "i", "<b>Hello World</b>", "c", 57]
+```
+
+Which means, copy 100 characters from the current document to the new, skip 51 characters from the current document, insert "<b>Hello World</b>", and copy 57 characters from the current document to the new one.
+
 # Existing Solution
 
 Below is the initial design idea for the current `{% live ... %}` tag.
