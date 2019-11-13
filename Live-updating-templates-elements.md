@@ -46,6 +46,8 @@ We will have multiple processes:
 
 We have a server side process rendering the html and responding to the relevant topics or other inputs to rerender the html.
 
+## Diff
+
 The diff is a list of instructions.
 
    "c" for copy
