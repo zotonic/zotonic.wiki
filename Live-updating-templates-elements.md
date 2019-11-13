@@ -1,3 +1,42 @@
+# Active LiveView
+
+Idea:
+
+ * Server side rendering
+ * Push stream of updates to client(s)
+ * Client patches the DOM with the new HTML
+
+Topics:
+
+ * `model/liveview/event/.../label/frame`
+ * `model/liveview/event/.../label/delta`
+
+The `...` is relevant for access control. We might put there something like user-group or a resource id.
+
+The `frame` is published every N secs and is received upon subscribing to the topic:
+
+    {
+        "frame_id": "1573635673.456",
+        "html": "...."
+    }
+
+The `delta` is always a diff with the last frame.
+
+    {
+        "frame_id": "1573635673.456",
+        "diff": [ ... ]
+    }
+
+We have a server side process rendering the html and responding to the relevant topics or other inputs to rerender the html.
+
+# Existing Solution
+
+Below is the initial design idea for the current `{% live ... %}` tag.
+
+This tags subscribes to topics and then requests an update of an element if a message is received on the topics.
+
+## Introduction
+
 There is a need to keep displayed information in sync with updates on the server.
 
 Examples are:
