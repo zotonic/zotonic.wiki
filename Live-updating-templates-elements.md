@@ -18,6 +18,7 @@ We will have multiple processes:
 
  * Process for rendering, one per acl-ref, subscribed to the `state` topic
  * Process for the model activity and state changes, this publishes to the `state` topic
+ * All processes grouped under a single supervisor. One supervisor per `label`.
 
 The `frame` is published every N secs and is received upon subscribing to the topic:
 
